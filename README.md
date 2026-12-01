@@ -1,102 +1,91 @@
-# Chroniken der Drachen – Das elfische Archiv
+# Chroniken der Drachen – Version 1.0
 
-Version 0.1 · D&D 2024 · Deutsch mit englischen Originalbezeichnungen
+Das elfische Charakterportal für D&D 2024. Vollständiges kumulatives Projekt auf Basis von 0.9.2, keine früheren Installationen nötig. Statische Website: HTML, CSS, JavaScript, keine Server-Datenbank oder API. Deutscher Text, englische Originalnamen.
 
-Ein responsives, statisches Kampagnenportal für die erste D&D-Runde. Der Titel ist ein Arbeitsname. Keine Anmeldung, keine externen Skripte, keine API-Schlüssel, keine Datenbank, kein Tracking. Alle Katalogdaten liegen lokal im Projekt. Die aktuelle Version enthält keine privaten Kampagnendaten.
+## Neu in 1.0
 
-## 1. Lokal starten (Windows / macOS / Linux)
+- Persönliches Dashboard: aktive Charaktere öffnen, Lernfortschritt, Quiz und gespeicherte Konzepte ansehen.
+- Fünf Navigationsgruppen (Einstieg, Lexikon, Charaktere, Spielen, Archiv); die mobile Schnellnavigation bleibt erhalten.
+- Zauberlexikon mit 44 ausgewählten Zaubern (Grad 0–3), deutsch/englisch, Suche, Grad, Wirkung und Konzentrationsfilter. Eigene kurze Beschreibungen; keine vollständige Klassenliste oder Zauberregeln. Quellen: [D&D Beyond 2024 – Spells](https://www.dndbeyond.com/sources/dnd/br-2024/spells), [Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+- Heldenschmiede: prüft zusätzlich den Grad bekannter Zauber; nicht im Lexikon enthaltene Zauber werden als manuell zu prüfen markiert. Verlinkung zur Zauberübersicht.
+- PDF-Import: widersprüchliche nichtleere Kernfelder werden abgelehnt; der unterstützte PDFsharp-Parser ist weiterhin auf die Originalexporte begrenzt.
+- Gesamtsicherung: 11 bekannte Portal-Speicherbereiche, einschließlich der neuen Anzeigeeinstellungen. Ausschließlich im Backup vorhandene Bereiche werden ersetzt; fehlende bleiben unangetastet. Vorabprüfung, Bestätigung und bestmögliche Rücknahme bei Speicherfehlern. Keine Zusammenführung innerhalb eines Datenbereichs. Keine fremden Website-Daten und kein Service-Worker-Cache.
+- Textgröße Normal/Groß und optional kompakteres Dashboard.
+- Bestehende PWA und Offline-Integritätsprüfung; 125 Projektdateien.
 
-1. ZIP entpacken und den Ordner `elfenportal-0.1` öffnen.
-2. `index.html` doppelklicken. Ein moderner Browser reicht aus. Alternativ: Ordner in Visual Studio Code öffnen und eine lokale Vorschau verwenden.
-3. Optional einen lokalen HTTP-Server starten. Im VS-Code-Terminal im Projektordner:
+## Starten – MacBook Neo / macOS (Apple Silicon) und Windows
 
-   Windows mit installiertem Python:
-   ```powershell
-   py -m http.server 8000
-   ```
-
-   macOS / Linux mit Python 3:
-   ```bash
-   python3 -m http.server 8000
-   ```
-
-   Dann `http://localhost:8000` aufrufen. Mit Strg+C im Terminal beenden. Python ist optional; zum bloßen Öffnen der Website nicht erforderlich.
-
-## 2. Kostenlos online stellen – GitHub Pages
-
-1. Unter https://github.com/new ein neues **öffentliches** Repository anlegen, z. B. `chroniken-der-drachen`. Kostenfreies GitHub-Konto reicht. Optional mit README initialisieren.
-2. Im Repository `Add file` → `Upload files` wählen. Den **Inhalt des entpackten Projektordners** hochladen (nicht die ZIP und nicht den übergeordneten Ordner). Die Verzeichnisse `assets`, `css`, `data` und `js` müssen erhalten bleiben; `index.html` muss direkt auf der obersten Repository-Ebene liegen. Falls der Browser Verzeichnisse nicht unterstützt, die Git-Alternative unten verwenden. Commit erstellen.
-3. `Settings` → `Pages`. Unter **Build and deployment** `Deploy from a branch` wählen. Branch `main`, Ordner `/(root)` und `Save`.
-4. Auf den abgeschlossenen Pages-Deployment-Workflow warten und die dort angezeigte Website-Adresse öffnen. Typischer Aufbau: `https://DEIN-BENUTZERNAME.github.io/chroniken-der-drachen/`. Das ist ein Muster, keine bereits veröffentlichte URL.
-5. Den von GitHub angezeigten Link mit der Gruppe teilen. Updates: Dateien ändern und erneut in `main` committen.
-
-Offizielle Anleitung: https://docs.github.com/de/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-
-### Git-Alternative (VS Code)
-
-Voraussetzungen: Git installiert, leeres öffentliches Repository erstellt, GitHub-Anmeldung eingerichtet. Im entpackten Ordner:
+1. ZIP entpacken; den Ordner `elfenportal-1.0` in Visual Studio Code öffnen. Auf macOS die ARM64-Ausgabe von VS Code wählen.
+2. Optional die Erweiterung Live Server installieren; Rechtsklick auf `index.html` > Open with Live Server. Die angezeigte Adresse im Browser verwenden.
+3. Alternativ mit installiertem Python 3 im Projektordner im Terminal starten:
 
 ```bash
-git init
-git add .
-git commit -m "Version 0.1 – Elfisches Archiv"
-git branch -M main
-git remote add origin https://github.com/DEIN-BENUTZERNAME/chroniken-der-drachen.git
-git push -u origin main
+# macOS
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Falls Git nach Name und E-Mail fragt, die eigene Git-Konfiguration setzen. Niemals Passwörter oder Zugriffstoken in den Quellcode schreiben. Anschließend Pages wie oben aktivieren. Wenn das Repository bereits Commits hat, stattdessen zuerst klonen und die Dateien in das geklonte Repository kopieren, dann committen und pushen.
-
-## 3. Struktur
-
-```text
-elfenportal-0.1/
-  index.html         Einstieg, Navigation und Detaildialog
-  css/style.css      Responsive Gestaltung, Farben, Layout
-  js/app.js          Navigation, Filter, Detailansichten, Quiz, Würfel
-  data/catalog.js    Strukturierte Daten, Quellen und Bibliothek
-  assets/emblem.svg  Eigenes grafisches Emblem
-  assets/forest.svg  Eigenes grafisches Landschaftsmotiv
-  README.md          Diese Anleitung
-  .nojekyll          Verhindert unnötigen Jekyll-Build (optional)
+```powershell
+# Windows
+py -m http.server 8000 --bind 127.0.0.1
 ```
 
-`data/catalog.js` verwendet JavaScript-Daten statt separat geladener JSON-Dateien, damit die Website ohne Server und ohne Fetch-CORS-Probleme direkt per Doppelklick geöffnet werden kann. Die Daten lassen sich später in JSON oder eine Datenbank überführen. `window.CATALOG` enthält `sources`, `species`, `classes`, `subclasses`, `backgrounds`, `rules` und `library`.
+Adresse: http://localhost:8000/ (Strg/Control+C stoppt den Server). Die zusätzliche HTML-Einzeldatei dient als Vorschau; Installation und Service Worker benötigen das vollständige Projekt über HTTPS oder localhost.
 
-## 4. Inhalte ändern
+## Benutzung
 
-- **Titel**: `index.html` und `js/app.js` (Seitentitel, Marke).
-- **Farben**: CSS-Variablen am Anfang von `css/style.css`.
-- **Spezies**: In `data/catalog.js` eine Zeile in der entsprechenden `add`-Gruppe ergänzen: `English|Deutsch|Kategorie|Kurzbeschreibung|Varianten`.
-- **Unterklasse**: In `subs` je Grundklasse `Englisch~Deutsch` an die mit Semikolon getrennte Liste anhängen.
-- **Quellen**: `sources` enthält Name, URL und Version. Die Schlüssel verbinden die Einträge mit ihren Quellen.
-- **Unsichere Quellen**: H1, H2 und DROP sind standardmäßig ausgeblendet. Wenn deine Heliana-Ausgabe feststeht, kannst du in den beiden Funktionen `add` und `subs` den bestätigten Schlüssel aus der Liste `['H1','H2','DROP']` entfernen. Nicht erworbene Varianten entfernen, statt sie als verfügbar auszugeben. Für Drops erst Abozugang prüfen. Partnerinhalte separat durch die Spielleitung freigeben. Änderungen in D&D Beyond und in diesem Archiv sind unabhängig; es gibt keine Kontosynchronisierung.
-- **Regeln**: `rules` enthält deutsche Überschrift, englischen Begriff, eigene Erklärung und Beispiel.
+| Bereich | Route | Aufgabe |
+|---|---|---|
+| Dashboard | #home | Persönlicher Einstieg und aktive Charaktere |
+| Regeln / Akademie | #rules / #academy | Grundregeln, 18 Kapitel, Übungen, Abschlussabenteuer |
+| Lexika | #species / #classes / #subclasses / #backgrounds / #feats / #spells | Charakteroptionen entdecken, Quellen prüfen |
+| Charaktertest | #character | 24 Fragen; Empfehlungen in Konzept übernehmen |
+| Konzepte | #concepts | Drei Entwürfe und Gruppenvergleich |
+| Heldenschmiede | #builder | Stufe-1-Charakter erstellen; Sonderregeln durch SL prüfen |
+| PDF-Import | #import | D&D Beyond: Manage > Export to PDF; Datei einlesen, Vorschau prüfen, speichern |
+| Charakterbogen | #sheet | Spielen, Würfelproben, Ressourcen, Inventar |
+| Verwaltung | #archive | Charaktere, Einzel-JSON, Sicherungen, Porträts, PDF-Updates |
+| Schnellansichten | #quick / #quick-magic / #quick-items / #quick-dice | Smartphone-Spielansicht, gleiche lokale Daten |
+| Werkstatt | #tools | Initiative, Gruppenkasse, Beute, Tagebuch und Rechner |
+| Gesamtsicherung | #settings | Alle bekannten gespeicherten Bereiche sichern und wiederherstellen |
+| App | #app | Installieren, Offline-Paket prüfen, aktualisieren |
+| Welt | #world | Noch nicht verbindlich ausgearbeitete Kampagnenwelt |
+| Quellen | #sources | Bibliothek und Quellen |
 
-## 5. Aktueller Umfang und Grenzen
+## Daten sichern / Update von früheren Versionen
 
-- 57 Spezies-/Herkunftseinträge im Basiskatalog (einschließlich Custom Lineage); weitere 12 bedingte Einträge aus beiden möglichen Heliana-Ausgaben und Drops.
-- 13 Grundklassen (12 aus PHB 2024 + Artificer aus Tasha, ältere Fassung), 101 Unterklassen im Basiskatalog und 10 bedingte Unterklassen. Unterklassen sind in Version 0.1 Namensübersichten, noch keine vollständigen Stufenbeschreibungen. Abstammungen sind in Speziesdetails gebündelt, nicht extra gezählt. Zahlen sind Datenbankzählungen, keine verifizierten Kontolizenzen.
-- 22 Hintergrundnamen (noch keine vollständige Hintergrundauswahl über alle Bücher) und 15 Regelthemen mit Beispielen.
-- Live-Suche, Quellen-/Kategoriefilter, Detaildialog, dreiteiliger Charaktertest, Würfel W4–W100 mit Modifikator und W20-Vorteil/Nachteil, responsive Navigation, Quellenliste.
-- Keine Basic Rules (2014) oder PHB (2014). Das Regelwerk 2024 hat Vorrang. Ältere Spezies und Unterklassen müssen nach dessen Anpassungsregeln verwendet werden. Die deutsche Terminologie bei Erweiterungen ist teilweise eine Arbeitsübersetzung. Zusätzliche Optionen aus Baldur's Gate Gazetteer sowie weitere Feats und Hintergründe sind noch nicht katalogisiert. Die Tamer-Klasse ist in dieser Ausgabe nicht als D&D-Beyond-Grundklasse aufgenommen.
-- Die Heliana-Ausgabe ist anhand des abgeschnittenen Titels nicht eindeutig. Beide Ausgaben werden als separate ungeprüfte Alternativen bereitgehalten; es wird kein Besitz beider behauptet. D&D Beyond Drops sind abonnementsabhängig. Geteilte Inhalte sind nicht mit Kauf gleichzusetzen. Keine Live-Verbindung zu D&D Beyond.
-- Weltseite ist bewusst ohne festgelegte Weltgeschichte. Charakterbögen, Klassenstufen 1–20, Illustrationen pro Spezies, Questverwaltung, Karte, Benutzerkonten und echter SL-Bereich sind noch nicht implementiert.
-- Öffentliches Hosting bedeutet: Jeder kann den Inhalt sehen. Keine geheimen SL-Notizen, persönlichen Daten, Tokens oder geschützte Buchinhalte einstellen. Ein zukünftiger privater Bereich benötigt eine echte serverseitige Authentifizierung; ein versteckter Link ist kein Zugriffsschutz.
+- Vor einem Update den alten Projektordner und alle bisher verfügbaren JSON-Sicherungen sichern. Bei 0.9.2 gibt es noch keine Gesamtsicherung; nutze die bisherigen Einzel-Exporte.
+- Neue ZIP-Datei vollständig entpacken, nicht stufenweise alte Releases installieren. Bei eigenem Quellcode Änderungen zusammenführen statt ungeprüft überschreiben.
+- Dieselbe Browseradresse einschließlich Protokoll und Port verwenden, damit die alten lokalen Schlüssel weiterhin erreichbar sind. Andere Browser, Profile, Geräte und installierte Web-Apps können eigene Datenspeicher besitzen.
+- Ab Version 1.0 unter Einstellungen & Sicherung > Alles als JSON sichern. Sichere die Datei privat, nicht im öffentlichen GitHub-Repository.
+- Wiederherstellen: aktuelle Gesamtsicherung zuerst exportieren, andere Tabs schließen, JSON wählen, Zusammenfassung prüfen, Ersetzen bestätigen. Die Anwendung lädt neu. Das Backup ersetzt nur enthaltene Datenbereiche; es ist keine Merge-Funktion. Bei Speicherfehlern wird versucht, alle zuvor vorhandenen Werte wiederherzustellen. Die Dateivalidierung prüft Grundstrukturen, nicht sämtliche individuellen Spielregeln.
+- Browserdaten können gelöscht werden oder Speichergrenzen erreichen. Externe Sicherungen bleiben erforderlich. Kein Cloud-Abgleich.
 
-## 6. Quellen und Rechte
+## Online veröffentlichen (GitHub Pages)
 
-Inoffizielles Fanprojekt mit eigenen Kurzbeschreibungen und eigenen SVG-Grafiken. Kein vollständiger Regelbuch-Nachdruck, keine offiziellen Bilder. Eigennamen dienen der Orientierung. Vollständige Regeln und Freischaltungen bleiben bei D&D Beyond. Dungeons & Dragons und D&D Beyond sind Marken ihrer jeweiligen Rechteinhaber.
+1. Kostenloses öffentliches GitHub-Repository erstellen (z. B. chroniken-der-drachen).
+2. Die Inhalte dieses Projektordners in dessen Wurzel kopieren, einschließlich `.nojekyll`, `.gitattributes` und der Unterordner. `index.html` muss direkt auf der obersten Ebene liegen. Auf dem Mac zeigt Cmd+Shift+. im Finder versteckte Dateien.
+3. Settings > Pages > Deploy from a branch > main > / (root) > Save. Sobald das Deployment erfolgreich ist, die dort angezeigte HTTPS-Adresse an die Spielerinnen geben. Rechner darf danach ausgeschaltet sein.
+4. Für spätere Releases Projektdateien im gleichen Repository aktualisieren. Private PDFs, exportierte JSON-Daten und SL-Geheimnisse gehören niemals in das öffentliche Repository.
 
-- Regelbasis: https://www.dndbeyond.com/sources/dnd/br-2024
-- Kompatibilität: https://www.dndbeyond.com/posts/1810-updates-in-the-players-handbook-2024
-- Spezies: https://www.dndbeyond.com/species
-- Quellenbücher: siehe `sources` in `data/catalog.js` und Bibliotheksseite.
-- Heliana: https://www.dndbeyond.com/sources/dnd/hgtmh1 und https://www.dndbeyond.com/sources/dnd/hgtmh2
-- Drops: https://www.dndbeyond.com/en/library/subscriber-content
+## Installierbare Web-App
 
-## 7. Prüfung und nächste Schritte
+- Zuerst über HTTPS oder localhost öffnen. App & Offline öffnen, Offline-Paket vollständig prüfen. Offline-Status ist keine Garantie gegen browserseitiges Löschen der Daten.
+- iPhone/iPad: Safari > Teilen > Zum Home-Bildschirm > ggf. Als Web-App öffnen > Hinzufügen.
+- Android: Chrome-Menü > App installieren / Zum Startbildschirm hinzufügen.
+- macOS Safari: Ablage > Zum Dock hinzufügen; Chrome: angebotene App-Installation.
+- Nach einem neuen Deployment in App & Offline nach Updates suchen, vorbereitetes Update erst außerhalb der Sitzung übernehmen. Charakterdaten vom Dateicache getrennt.
+- Bei eigenen Änderungen an HTML, CSS, JS oder Assets unbedingt `python3 scripts/build-pwa.py` (Mac) bzw. `py scripts/build-pwa.py` (Windows) ausführen, bevor du veröffentlichst. Fertige Releases sind bereits gebaut.
 
-JavaScript-Syntax geprüft (Node.js). Chromium-Funktionstests mit eingebettetem HTML, CSS, JS und SVG, da direkte Datei-/localhost-Navigation in der Testumgebung blockiert war: alle 11 Routen, Suche, Filter, Detaildialog, Charaktertest, Würfel und Smartphone-Navigation erfolgreich; keine erfassten JavaScript-Fehler. Veröffentlichung auf GitHub Pages noch nicht getestet oder durchgeführt. Relative Pfade sind im ZIP enthalten. 
+## Entwicklung und Tests
 
-Nächste Version: Speziesdetailseiten vervollständigen, Heliana-Ausgabe bestätigen, zusätzliche Herkunftsvarianten und die Buchliste erneut abgleichen; danach ausführliche Klassen- und Regelbeschreibungen.
+Node.js 20+ (ARM64 auf Mac) ist nur für Tests erforderlich. Im Projektordner `node tests/portal.test.js` ausführen. Unter macOS alle Tests: `for f in tests/*.test.js; do node "$f" || exit 1; done`. In Windows PowerShell: `Get-ChildItem tests/*.test.js | ForEach-Object { node $_.FullName; if ($LASTEXITCODE -ne 0) { throw 'Test fehlgeschlagen' } }`.
+
+Neue Dateien: `data/spells.js`, `js/portal-core.js`, `js/portal-ui.js`, `css/portal.css`, `tests/portal.test.js`. Die bestehenden Module und Storage-Keys bleiben erhalten.
+
+Tatsächlich geprüft: elf Node-Testsuiten, Syntax der JS-/Datendateien, drei Original-PDFs mit je 767 Textformularfeldern und ohne widersprüchliche Kernfelder. Chromium mit eingebetteter HTML-Datei und simuliertem localStorage: 24 Seitenrouten bei 320, 390 und 1280 CSS-Pixeln, Suche/Filter, mobile Navigation, Anzeigeeinstellungen, JSON-Erzeugung und Dateiauswahl/Vorschau; Restore-Logik über Core-Funktion getestet. Kein echter Datei-Download oder Reload-Integrationstest; direkte Navigation zu lokalen/externen Testadressen blockiert. Service Worker mit realen Projektdateien und simulierten Schnittstellen geprüft. Reale Persistenz, iPhone, Android, MacBook, HTTPS-Deployment und Flugmodus bleiben offen.
+
+## Grenzen und Quellen
+
+Das Projekt ist eine Spielhilfe, kein vollständiger Regelautomat. Stufe-1-Editor und ausgewählte Regelprüfungen, kein vollständiges Multiclassing oder automatisches Level-up. Der PDF-Parser unterstützt keine Scans, verschlüsselten oder flach gerenderten Bögen. Zauberlexikon ist ein Einstieg mit 44 Einträgen und nicht vollständig. Die Bibliothek beruht auf den Screenshots; Kontolizenzen und Partnerinhalte sind nicht direkt verifiziert. Basic Rules (2014) und Player’s Handbook (2014) bleiben ausgeschlossen. Für Details gelten die Originalregelwerke und eure Spielleitung.
+
+Eigene Zusammenfassungen und Wappen, inoffizielles Fanprojekt. Keine privaten Beispieldaten im Projekt. Die bisherigen README-Dateien dokumentieren die Module ausführlicher. In Version 1.1 folgt die eigene Kampagnenwelt; Weltkarte, NPCs, Fraktionen, Questtagebuch, Nutzerkonten, geschützter SL-Bereich und Drachengefährten sind noch geplant.

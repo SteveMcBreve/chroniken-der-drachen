@@ -149,7 +149,7 @@ Sorcerer|Skinshifter~Hautwandler
 Warlock|The Parasite~Parasit`);
 subs('DROP',`Fighter|Sorrow Knight~Ritter der Trauer`);
 const backgrounds = ['Acolyte|Akolyth','Artisan|Handwerker','Charlatan|Scharlatan','Criminal|Krimineller','Entertainer|Unterhaltungskünstler','Farmer|Bauer','Guard|Wache','Guide|Wegführer','Hermit|Einsiedler','Merchant|Händler','Noble|Adliger','Sage|Gelehrter','Sailor|Seemann','Scribe|Schreiber','Soldier|Soldat','Wayfarer|Wanderer'].map(x=>{const [en,de]=x.split('|');return {en,de,source:'PHB'};});
-backgrounds.push({en:'Haunted One',de:'Heimgesuchter',source:'COS'},{en:'Astral Drifter',de:'Astralwanderer',source:'SAIS'},{en:'Wildspacer',de:'Weltraumreisender',source:'SAIS'},{en:'Bandit Defector',de:'Abtrünniger Bandit',source:'HCS'},{en:'Wind-Touched',de:'Windberührter',source:'HCS'},{en:'Avium Student',de:'Avium-Student',source:'HCS'});
+backgrounds.push({en:'Haunted One',de:'Heimgesuchter',source:'COS'},{en:'Astral Drifter',de:'Astralwanderer',source:'SAIS'},{en:'Wildspacer',de:'Weltraumreisender',source:'SAIS'},{en:'Bandit Defector',de:'Abtrünniger Bandit',source:'HCS'},{en:'Wind-Touched',de:'Windberührter',source:'HCS'},{en:'Grounded',de:'Bodenverbundener',source:'HCS'});
 const rules = [
 ['Was ist D&D?','How to play','Du beschreibst, was deine Figur tut. Die Spielleitung schildert die Welt und entscheidet, wann ein Wurf nötig ist. Gemeinsam erzählt ihr eine Geschichte.','Du willst einer Wache helfen, statt gegen sie zu kämpfen. Beschreibe deinen Plan.'],
 ['Würfel','Dice','W20 bedeutet ein zwanzigseitiger Würfel. W6 hat sechs Seiten. 2W6 bedeutet zwei W6 würfeln und addieren.','2W6 zeigen 3 und 5: Ergebnis 8.'],

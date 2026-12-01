@@ -1,0 +1,64 @@
+{
+  "id": "./",
+  "name": "Chroniken der Drachen",
+  "short_name": "Chroniken",
+  "description": "Das elfische D&D-Archiv – Charaktere, Regeln und Spielwerkzeuge.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1e1a",
+  "theme_color": "#10251e",
+  "icons": [
+    {
+      "src": "assets/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Schnellkampf",
+      "url": "./#quick",
+      "icons": [
+        {
+          "src": "assets/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Schnellwürfel",
+      "url": "./#quick-dice",
+      "icons": [
+        {
+          "src": "assets/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Regelwerk",
+      "url": "./#rules",
+      "icons": [
+        {
+          "src": "assets/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
