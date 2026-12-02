@@ -15,4 +15,4 @@ for p in sorted((root/'assets').rglob('*'),key=lambda p:-len(p.as_posix())):
 scripts=re.findall(r'<script>\n.*?</script>',s,re.S)
 s=re.sub(r'<script>\n.*?</script>','',s,flags=re.S)
 s=s.replace('</body>','\n'+'\n'.join(scripts)+'\n</body>')
-Path(sys.argv[1] if len(sys.argv)>1 else root.parent/'Chroniken-der-Drachen-v1.0.html').write_text(s,encoding='utf-8')
+Path(sys.argv[1] if len(sys.argv)>1 else root.parent/'Chroniken-der-Drachen-v1.0.13.html').write_text(s,encoding='utf-8')

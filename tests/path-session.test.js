@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),Q=require('../data/path-questions'),S=require('../js/path-session');
+assert.equal(Q.length,120);assert.equal(new Set(Q.map(q=>q.text)).size,120);assert.equal(new Set(Q.map(q=>q.id)).size,120);for(const g of S.groups(Q))assert.equal(Q.filter(q=>q.group===g).length,15);
+for(const n of S.levels){const s=S.create(Q,n);assert(S.valid(Q,s));assert.equal(s.ids.length,n*8);assert(S.valid(Q,JSON.parse(JSON.stringify(s))));}
+const s=S.create(Q,5);s.answers[s.ids[0]]=0;const t=S.extend(Q,s,8);assert(S.valid(Q,t));assert.deepEqual(t.ids.slice(0,40),s.ids);assert.deepEqual(t.answers,s.answers);for(const id of s.ids)assert.deepEqual(t.orders[id],s.orders[id]);assert.equal(t.ids.length,64);assert.throws(()=>S.extend(Q,t,5));assert(!S.valid(Q,{...t,ids:[...t.ids.slice(0,-1),t.ids[0]]}));
+const old=S.migrate(Q,{version:1,answers:Array(24).fill(0),index:3,done:true});assert(S.valid(Q,old));assert.equal(Object.keys(old.answers).length,24);assert.equal(old.done,true);assert.equal(S.extend(Q,old,5).ids.length,40);console.log('Path session: 120 unique questions, five depths, stable answer order, extension, migration, validation OK');

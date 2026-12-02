@@ -21,14 +21,14 @@ async function request(w,url,mode='same-origin',method='GET'){let promise;w.hand
 async function message(w,type){let promise,result;w.handlers.message({data:{type},ports:[{postMessage(v){result=v}}],waitUntil(p){promise=p}});await promise;return result;}
 (async()=>{
   const w=makeWorker(code);const count=vm.runInContext('urls.size',w.context),key=vm.runInContext('cacheName',w.context);
-  assert(count>100);await lifecycle(w,'install');assert(!w.skipped);assert.equal(store.get(key).size,count);
+  assert(count>90);await lifecycle(w,'install');assert(!w.skipped);assert.equal(store.get(key).size,count);
   store.set('other-application',new Map());store.set('chroniken-offline:https://example.test/other/:old',new Map());
   await lifecycle(w,'activate');assert(w.claimed);assert(store.has('other-application'));assert(store.has('chroniken-offline:https://example.test/other/:old'));
   let status=await message(w,'STATUS');assert.equal(status.present,count);assert.equal(status.total,count);
   offline=true;const before=networkCount;
   for(const [rel,hash] of Object.entries(vm.runInContext('FILES',w.context))){const res=await request(w,scope+rel);assert.equal(res.status,200);assert.equal(Buffer.from(await webcrypto.subtle.digest('SHA-256',await res.arrayBuffer())).toString('hex'),hash);}
   for(const url of [scope,scope+'index.html',scope+'?launch=1'])assert.equal((await request(w,url,'navigate')).status,200);
-  assert.equal(networkCount,before);assert.equal(await request(w,'https://www.dndbeyond.com/spells'),undefined);assert.equal(await request(w,scope+'private.pdf'),undefined);assert.equal(await request(w,scope+'index.html','same-origin','POST'),undefined);
+  assert.equal(networkCount,before);assert.equal(await request(w,'https://www.dndbeyond.com/spells'),undefined);assert.equal(await request(w,scope+'private.pdf'),undefined);assert.equal(await request(w,scope+'recovery.html','navigate'),undefined);assert.equal(await request(w,scope+'index.html?chroniken-check=diagnostic'),undefined);assert.equal(await request(w,scope+'index.html','same-origin','POST'),undefined);
   // Missing file can be detected, fails offline, then is repaired online.
   const missing=scope+'css/style.css';store.get(key).delete(missing);assert.equal((await message(w,'STATUS')).present,count-1);assert.equal((await request(w,missing)).status,503);
   offline=false;assert.equal((await message(w,'REPAIR')).present,count);

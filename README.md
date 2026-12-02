@@ -1,91 +1,86 @@
-# Chroniken der Drachen – Version 1.0
+# Version 1.0.7 – W20-Verlauf und konkrete Prüfaufträge
 
-Das elfische Charakterportal für D&D 2024. Vollständiges kumulatives Projekt auf Basis von 0.9.2, keine früheren Installationen nötig. Statische Website: HTML, CSS, JavaScript, keine Server-Datenbank oder API. Deutscher Text, englische Originalnamen.
+- Eigene scrollbare Historie unter der W20-Probe, identisches Format, maximal fünf sichtbare Zeilen pro Liste; zusammen weiterhin 300 Würfe. Neue W20-Einträge enthalten Modus, Einzelwürfe, gewählten Würfel, Bonus und Ergebnis. Vorhandene bekannte W20-Protokolltexte werden zugeordnet; nicht eindeutig erkennbare ältere Würfe bleiben im Werkstattverlauf. Keine erfundenen Zeitstempel oder Boni.
+- Lokale Speicher- und Backup-Schlüssel bleiben unverändert. Praxistest 1.0.6: 30/31 bestanden.
 
-## Neu in 1.0
+# Version 1.0.6 – Würfelverlauf und Lexikon-Transparenz
 
-- Persönliches Dashboard: aktive Charaktere öffnen, Lernfortschritt, Quiz und gespeicherte Konzepte ansehen.
-- Fünf Navigationsgruppen (Einstieg, Lexikon, Charaktere, Spielen, Archiv); die mobile Schnellnavigation bleibt erhalten.
-- Zauberlexikon mit 44 ausgewählten Zaubern (Grad 0–3), deutsch/englisch, Suche, Grad, Wirkung und Konzentrationsfilter. Eigene kurze Beschreibungen; keine vollständige Klassenliste oder Zauberregeln. Quellen: [D&D Beyond 2024 – Spells](https://www.dndbeyond.com/sources/dnd/br-2024/spells), [Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
-- Heldenschmiede: prüft zusätzlich den Grad bekannter Zauber; nicht im Lexikon enthaltene Zauber werden als manuell zu prüfen markiert. Verlinkung zur Zauberübersicht.
-- PDF-Import: widersprüchliche nichtleere Kernfelder werden abgelehnt; der unterstützte PDFsharp-Parser ist weiterhin auf die Originalexporte begrenzt.
-- Gesamtsicherung: 11 bekannte Portal-Speicherbereiche, einschließlich der neuen Anzeigeeinstellungen. Ausschließlich im Backup vorhandene Bereiche werden ersetzt; fehlende bleiben unangetastet. Vorabprüfung, Bestätigung und bestmögliche Rücknahme bei Speicherfehlern. Keine Zusammenführung innerhalb eines Datenbereichs. Keine fremden Website-Daten und kein Service-Worker-Cache.
-- Textgröße Normal/Groß und optional kompakteres Dashboard.
-- Bestehende PWA und Offline-Integritätsprüfung; 125 Projektdateien.
+- Maximal fünf sichtbare Würfelprotokollzeilen, scrollbar; bis zu 300 Einträge lokal. Neue Würfe erhalten einen ISO-Zeitstempel. Ältere Würfe werden ohne erfundenes Datum übernommen.
+- Lexikon: sichtbare und gesamte Anzahl werden unterschieden; Zusatzoptionen bleiben als ungeprüft gekennzeichnet und können über den vorhandenen Filter angezeigt werden. Seitenzahl auch unten.
+- Der private SL-Prüfbereich ist ausschließlich in der separat bereitgestellten lokalen SL-Fassung enthalten. Diese nicht veröffentlichen.
 
-## Starten – MacBook Neo / macOS (Apple Silicon) und Windows
+# Chroniken der Drachen – Das elfische Archiv | 1.0.7
 
-1. ZIP entpacken; den Ordner `elfenportal-1.0` in Visual Studio Code öffnen. Auf macOS die ARM64-Ausgabe von VS Code wählen.
-2. Optional die Erweiterung Live Server installieren; Rechtsklick auf `index.html` > Open with Live Server. Die angezeigte Adresse im Browser verwenden.
-3. Alternativ mit installiertem Python 3 im Projektordner im Terminal starten:
+Inoffizielles, nicht kommerzielles D&D-Lern- und Kampagnenportal. Regelbasis 2024; ältere und Partnerinhalte sind zu prüfen. Keine API, keine Anmeldung, keine Cloud-Synchronisierung erforderlich.
 
-```bash
-# macOS
-python3 -m http.server 8000 --bind 127.0.0.1
-```
+## Start und Update
+1. In der alten Version 1.0.6 unter Einstellungen & Sicherung eine Gesamtsicherung herunterladen. Alte Version behalten.
+2. ZIP vollständig in einen **neuen Ordner** entpacken. Nicht über die alte Version kopieren.
+3. Projektordner in VS Code öffnen. Im Terminal `python3 scripts/check-pwa.py` (macOS) bzw. `py scripts/check-pwa.py` (Windows) ausführen.
+4. Python-Webserver der alten Version mit Strg+C beenden. Im neuen Ordner `python3 scripts/serve.py` bzw. `py scripts/serve.py` ausführen. Alternativ `python3 -m http.server 5500 --bind 127.0.0.1` (Windows: `py`).
+5. Dieselbe Adresse wie bisher öffnen: http://127.0.0.1:5500/#app. Unter Archiv → App & Offline nach Updates suchen, ein wartendes Update übernehmen und prüfen, ob Version 1.0.7 und 124/124 Dateien angezeigt werden. Keine Browserdaten löschen. Nicht gleichzeitig Live Server verwenden.
+6. App & Offline: 124/124 Dateien erwartet. Bei Integritätsfehler zuerst `check-pwa.py` ausführen. Nur nach absichtlichen eigenen Quellcodeänderungen `scripts/build-pwa.py` ausführen.
 
-```powershell
-# Windows
-py -m http.server 8000 --bind 127.0.0.1
-```
+Browserdaten bleiben bei gleicher Browser-Instanz und Origin (Protokoll, Host, Port) erhalten. Alte Charakter-/Builderdaten werden nicht mehr angezeigt, aber weder gelöscht noch verändert; sie sind weiterhin Bestandteil einer Gesamtsicherung. Alte Charakter-Hashes führen zum Charaktertest; alte Schnellansichten zur unabhängigen Werkstatt. Der alte Test wird mit 24 bisherigen Fragen migriert; ein Neustart ermöglicht die Standardauswahl von 40 zufälligen Fragen. Eine Vertiefung erhält alte Antworten und Reihenfolgen.
 
-Adresse: http://localhost:8000/ (Strg/Control+C stoppt den Server). Die zusätzliche HTML-Einzeldatei dient als Vorschau; Installation und Service Worker benötigen das vollständige Projekt über HTTPS oder localhost.
+## Neu in 1.0.5
+- Gemeinsamer Index aller zwölf Lexika: 852 Einträge (800 standardmäßig sichtbar), einschließlich der bereits bestehenden Profile; eigene Homebrew-Einträge werden dynamisch ergänzt. Neue Ausrüstungs-, Waffen-, Rüstungs-, magische Gegenstands- und Monsterseiten, erweiterte Zauberliste bis Grad 9 und Regelbegriffe.
+- Deutsche/englische Suche, Quell- und Regelwerksfilter, bereichsspezifische Filter, Merkliste und letzte 50 besuchte Einträge. Lokaler Speicher `chroniken-lexicon-v1` wird in die Gesamtsicherung aufgenommen. Vorhandene Fachlexika, Favoriten und Lernfortschritt bleiben unverändert; die gemeinsame Merkliste ist separat.
+- Querverweise von Charakterempfehlungen, Klassen, Unterklassen, Hintergründen, Waffen und Zaubern. Nur ausgewählte Zauber besitzen eine Klassenzuordnung. Kein Anspruch auf vollständige Klassenlisten oder alle Buchinhalte.
+- Die geplanten Mengen sind teilweise erreicht: 188 Zauber, 96 Ausrüstungseinträge, 38 Waffen, 13 Rüstungen/Schilde, 47 magische Gegenstände, 81 Monster (6 mit geprüften RK/TP/HG) und 72 Regelbegriffe. Keine vollständigen Monsterwerteblöcke; nicht geprüfte Werte nicht ergänzt. Die Inhalte sind Kurzorientierung und noch nicht vollständig fachlich einzeln geprüft.
+- Praxistest der Vorversion 1.0.4: 34/34 bestanden (Nutzerrückmeldung).
 
-## Benutzung
+### Lizenz und Quellen
+This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+Ausgewählte Tabellen und Eckdaten sind übertragen, gekürzt und teilweise ins Deutsche übertragen (SRD S. 91–95, 258–259). Andere Einträge sind eigenständige Kurzorientierungen; keine vollständigen geschützten Buchtexte. Deutsche Namen sind redaktionelle Orientierungshilfen. Externe Links führen in Originalquellen oder Verzeichnisse, nicht zwingend zu einem individuellen Eintrag.
 
-| Bereich | Route | Aufgabe |
-|---|---|---|
-| Dashboard | #home | Persönlicher Einstieg und aktive Charaktere |
-| Regeln / Akademie | #rules / #academy | Grundregeln, 18 Kapitel, Übungen, Abschlussabenteuer |
-| Lexika | #species / #classes / #subclasses / #backgrounds / #feats / #spells | Charakteroptionen entdecken, Quellen prüfen |
-| Charaktertest | #character | 24 Fragen; Empfehlungen in Konzept übernehmen |
-| Konzepte | #concepts | Drei Entwürfe und Gruppenvergleich |
-| Heldenschmiede | #builder | Stufe-1-Charakter erstellen; Sonderregeln durch SL prüfen |
-| PDF-Import | #import | D&D Beyond: Manage > Export to PDF; Datei einlesen, Vorschau prüfen, speichern |
-| Charakterbogen | #sheet | Spielen, Würfelproben, Ressourcen, Inventar |
-| Verwaltung | #archive | Charaktere, Einzel-JSON, Sicherungen, Porträts, PDF-Updates |
-| Schnellansichten | #quick / #quick-magic / #quick-items / #quick-dice | Smartphone-Spielansicht, gleiche lokale Daten |
-| Werkstatt | #tools | Initiative, Gruppenkasse, Beute, Tagebuch und Rechner |
-| Gesamtsicherung | #settings | Alle bekannten gespeicherten Bereiche sichern und wiederherstellen |
-| App | #app | Installieren, Offline-Paket prüfen, aktualisieren |
-| Welt | #world | Noch nicht verbindlich ausgearbeitete Kampagnenwelt |
-| Quellen | #sources | Bibliothek und Quellen |
+## Neu in 1.0.4 (historisch)
+- 13 Kapitel, 65 Lektionen, 260 Wissensfragen und 65 angewandte Praxisaufgaben (Auswahl oder Zahleneingabe); 3 Lernstufen, zufällige Reihenfolge, Wiederholung, Glossar und Abschlussprüfung mit 12/24/36 Fragen (80 % zum Bestehen).
+- Eigener lokaler Kursstand inklusive laufendem Versuch, Fehlerliste, bestandenen Lektionen und Prüfung. In Gesamtsicherung enthalten. Der bisherige Kurzlehrgang (18 Lektionen) samt Fortschritt und Drachenabenteuer bleibt separat zugänglich. Kein PDF-Import und keine echte Charakterverwaltung.
+- Eigenständig formulierte Lerntexte mit Links auf die offiziellen Basic Rules 2024 und D&D Beyond. Aufgaben sind Lernmodelle, kein vollständiger Regelsimulator; Kontofunktionen werden nur erklärt.
+- Praxistest der Vorversion 1.0.3: 11/11 bestanden (Nutzerrückmeldung).
 
-## Daten sichern / Update von früheren Versionen
+## Neu in 1.0.3 (historisch)
+- Ursprüngliches zweispaltiges Werkstattlayout aus 1.0.1 wiederhergestellt. Nur die Würfelauswahl ist als kompakte Dreiergruppe mit kleinen SVG-Symbolen angeordnet.
+- Separate Offline-Hilfe entfernt; Paketprüfung, Ergänzung und Updates bleiben unter Archiv → App & Offline verfügbar.
+- Praxistest der Vorversion 1.0.2: 16/16 bestanden (Nutzerrückmeldung).
 
-- Vor einem Update den alten Projektordner und alle bisher verfügbaren JSON-Sicherungen sichern. Bei 0.9.2 gibt es noch keine Gesamtsicherung; nutze die bisherigen Einzel-Exporte.
-- Neue ZIP-Datei vollständig entpacken, nicht stufenweise alte Releases installieren. Bei eigenem Quellcode Änderungen zusammenführen statt ungeprüft überschreiben.
-- Dieselbe Browseradresse einschließlich Protokoll und Port verwenden, damit die alten lokalen Schlüssel weiterhin erreichbar sind. Andere Browser, Profile, Geräte und installierte Web-Apps können eigene Datenspeicher besitzen.
-- Ab Version 1.0 unter Einstellungen & Sicherung > Alles als JSON sichern. Sichere die Datei privat, nicht im öffentlichen GitHub-Repository.
-- Wiederherstellen: aktuelle Gesamtsicherung zuerst exportieren, andere Tabs schließen, JSON wählen, Zusammenfassung prüfen, Ersetzen bestätigen. Die Anwendung lädt neu. Das Backup ersetzt nur enthaltene Datenbereiche; es ist keine Merge-Funktion. Bei Speicherfehlern wird versucht, alle zuvor vorhandenen Werte wiederherzustellen. Die Dateivalidierung prüft Grundstrukturen, nicht sämtliche individuellen Spielregeln.
-- Browserdaten können gelöscht werden oder Speichergrenzen erreichen. Externe Sicherungen bleiben erforderlich. Kein Cloud-Abgleich.
+## Neu in 1.0.2 (historisch)
+- Dropdowns verwenden Schaltflächen mit aria-expanded und synchrones Schließen vor dem Öffnen des nächsten Menüs; keine nativen details-Toggle-Ereignisse mehr.
+- Würfelwerkstatt: drei Würfel pro Reihe (unter 341 px zwei), sieben lokale SVG-Illustrationen, keine zusätzlichen Netzwerkanfragen.
+- Online-Reparaturseite recovery.html liegt absichtlich außerhalb des Offline-Dateicaches. Sie prüft Serverdateien mittels SHA-256 und kann einen wartenden Worker aktivieren. Kein Löschen lokaler Daten, kein automatisches Erzwingen eines Updates.
+- Startskript sendet Cache-Control: no-store; Service-Worker-Cache bleibt unabhängig. PWA-Status unterscheidet alte und aktuelle Version.
+- Tatsächliche Safari/PWA-Installation bleibt zu testen; HTTP-Browsernavigation ist in der Entwicklungsumgebung gesperrt.
 
-## Online veröffentlichen (GitHub Pages)
+## Neu in 1.0.1
+- Heldenschmiede, PDF-Importer, Charakterbogen, Charakterverwaltung, zugehörige Schnellansichten und JavaScript-Abhängigkeiten entfernt. D&D Beyond übernimmt Charaktere vollständig. Vergleich speichert nur unverbindliche Konzepte.
+- Charaktertest unter Charaktere: 120 handredigierte Fragen, acht Kategorien zu je 15 Fragen. 24/40/64/96/120 Fragen je nach Tiefe; zufällige Auswahl ohne Wiederholung, gespeicherte Antwortreihenfolge, Überspringen, Wiederaufnahme, Vertiefung. Empfehlungen sind redaktionell gewichtet, nicht wissenschaftlich validiert. Weitergabe an Charaktervergleich und externe Links.
+- Eigenständige Würfelwerkstatt: Auswahl verschiedener Würfel, Mengen, Modifikator, Formel, W20 Vorteil/Nachteil, kritische Würfel und Verlauf. Weitere unabhängige Werkzeuge (Initiative, Schadensrechner, Konzentration, Ausrüstungsreferenz, Gruppenkasse, Sitzungstagebuch) bleiben.
+- Navigation: gegenseitiges Schließen der Dropdowns, Escape, ASCII-CSS-Escape für Pfeile. Checkbox-/Radio-Layout korrigiert, PWA-Meta ergänzt. Bibliothek enthält zusätzliche Direktlinks und explizite Bibliothekslinks für nicht eindeutig überprüfte Ziele. Konto-Freischaltung nicht geprüft.
+- PWA neu erstellt; Integritätsprüfung und Startskript ergänzt. Frühere README-Dateien sind historische Dokumentation.
 
-1. Kostenloses öffentliches GitHub-Repository erstellen (z. B. chroniken-der-drachen).
-2. Die Inhalte dieses Projektordners in dessen Wurzel kopieren, einschließlich `.nojekyll`, `.gitattributes` und der Unterordner. `index.html` muss direkt auf der obersten Ebene liegen. Auf dem Mac zeigt Cmd+Shift+. im Finder versteckte Dateien.
-3. Settings > Pages > Deploy from a branch > main > / (root) > Save. Sobald das Deployment erfolgreich ist, die dort angezeigte HTTPS-Adresse an die Spielerinnen geben. Rechner darf danach ausgeschaltet sein.
-4. Für spätere Releases Projektdateien im gleichen Repository aktualisieren. Private PDFs, exportierte JSON-Daten und SL-Geheimnisse gehören niemals in das öffentliche Repository.
+## Tests
+Node.js 20+ (keine npm-Pakete): `node tests/path-session.test.js` oder alle `tests/*.test.js` einzeln ausführen. Zehn Testsuiten: Lexikon, erweiterte Lernakademie, Akademie, Konzepte, Herkunft, Testauswahl, Empfehlungen, Sicherung, PWA-Simulation, Werkzeuge. Zusätzlich wurde die Oberfläche in einem isolierten Chromium-DOM-Test mit simuliertem Browserspeicher geprüft; echte HTTP-Navigation war in der Entwicklungsumgebung gesperrt. Keine vollständige physische Safari-/Opera-/iOS-/Windows-/PWA-Installation geprüft.
 
-## Installierbare Web-App
+## Nächste praktische Tests
+Startseite, alle Menüs und Links; Safari-Dropdowns; Checkboxen der Lernakademie; Charaktertest 40 Fragen, Neustart, Vertiefung, Wiederaufnahme, Transfer in Vergleich; gemischte Würfel; Sicherung alter und neuer Daten; Offline-Paket und tatsächlicher Offline-Start. Neue Akademie: Kapitel, Aufgaben, Fortschritt, Fehlerwiederholung, Prüfung und Altkurs prüfen. Danach Lexika vervollständigen. Externe D&D-Beyond-Seiten erfordern Internet und ggf. Konto. Weltkarte, Fraktionen, Questverwaltung und KI sind noch nicht implementiert; Sitzungstagebuch ist vorhanden.
 
-- Zuerst über HTTPS oder localhost öffnen. App & Offline öffnen, Offline-Paket vollständig prüfen. Offline-Status ist keine Garantie gegen browserseitiges Löschen der Daten.
-- iPhone/iPad: Safari > Teilen > Zum Home-Bildschirm > ggf. Als Web-App öffnen > Hinzufügen.
-- Android: Chrome-Menü > App installieren / Zum Startbildschirm hinzufügen.
-- macOS Safari: Ablage > Zum Dock hinzufügen; Chrome: angebotene App-Installation.
-- Nach einem neuen Deployment in App & Offline nach Updates suchen, vorbereitetes Update erst außerhalb der Sitzung übernehmen. Charakterdaten vom Dateicache getrennt.
-- Bei eigenen Änderungen an HTML, CSS, JS oder Assets unbedingt `python3 scripts/build-pwa.py` (Mac) bzw. `py scripts/build-pwa.py` (Windows) ausführen, bevor du veröffentlichst. Fertige Releases sind bereits gebaut.
 
-## Entwicklung und Tests
+## Version 1.0.8
+Neue unabhängige Rechner unter Spielen → Spielhilfen & Rechner. Keine Charakterverwaltung, keine API. Initiativetracker nur in der SL-Fassung sichtbar; bisherige Daten bleiben im Backup. Quellen: https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game ; https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary ; https://www.dndbeyond.com/sources/dnd/br-2024/dms-toolbox ; https://www.dndbeyond.com/sources/dnd/basic-rules-2014/building-combat-encounters . Generatoren sind eigene Ideen, keine offiziellen Tabellen. Rechner sind temporäre Rechenhilfen, keine Charakterdaten.
 
-Node.js 20+ (ARM64 auf Mac) ist nur für Tests erforderlich. Im Projektordner `node tests/portal.test.js` ausführen. Unter macOS alle Tests: `for f in tests/*.test.js; do node "$f" || exit 1; done`. In Windows PowerShell: `Get-ChildItem tests/*.test.js | ForEach-Object { node $_.FullName; if ($LASTEXITCODE -ne 0) { throw 'Test fehlgeschlagen' } }`.
+## Version 1.0.9
+Zauberhilfe mit Schrittfolge, Beispielen und Platzprüfung; Erklärung identischer Traglast bei Klein und Mittel. Private Fassung: direkter Initiativetracker und erweiterte kreative Generatoren. Keine Änderung an bisherigen Speicherformaten oder Lexikondaten.
 
-Neue Dateien: `data/spells.js`, `js/portal-core.js`, `js/portal-ui.js`, `css/portal.css`, `tests/portal.test.js`. Die bestehenden Module und Storage-Keys bleiben erhalten.
+## Version 1.0.10
+Stabiler Referenzstand 1.0.9: 54/54 Praxistests bestanden. In der privaten Fassung: Schatzgenerator mit zehn Fund-/Belohnungssituationen plus neutraler Auswahl, kontextbezogenen Gegenständen und Hinweisen. Alle 96 Begegnungen haben eigenständig verfasste Situationsbeschreibungen, Komplikationen, Ansätze und mögliche Folgen. Umfang und Schatztyp bleiben unabhängig; Werte sind eigene SL-Schätzungen, keine offiziellen Tabellen. Keine Änderung der Speicherformate. Spielerfassung erhält nur die Versionsaktualisierung. Lexikonvervollständigung folgt in einer späteren Version.
 
-Tatsächlich geprüft: elf Node-Testsuiten, Syntax der JS-/Datendateien, drei Original-PDFs mit je 767 Textformularfeldern und ohne widersprüchliche Kernfelder. Chromium mit eingebetteter HTML-Datei und simuliertem localStorage: 24 Seitenrouten bei 320, 390 und 1280 CSS-Pixeln, Suche/Filter, mobile Navigation, Anzeigeeinstellungen, JSON-Erzeugung und Dateiauswahl/Vorschau; Restore-Logik über Core-Funktion getestet. Kein echter Datei-Download oder Reload-Integrationstest; direkte Navigation zu lokalen/externen Testadressen blockiert. Service Worker mit realen Projektdateien und simulierten Schnittstellen geprüft. Reale Persistenz, iPhone, Android, MacBook, HTTPS-Deployment und Flugmodus bleiben offen.
+## Version 1.0.11 – SRD-Referenzprofile
+98 manuell abgeglichene Referenzprofile (59 Zauber, 16 Monster, 23 magische Gegenstände), englische SRD-Seiten 107–116, 161–162, 212, 235–236, 290, 325–326, 343–344 und 364. Deutsche Kurzfassungen und Praxisbeispiele sind redaktionell, nicht vollständige Originaltexte. Bestehende IDs und Freigaben bleiben erhalten. Quellenabgleich bedeutet keine unabhängige Vollprüfung; Prüfarchiv behält Aufgaben und Notizen. Der vollständige Datendownload war nicht möglich.
 
-## Grenzen und Quellen
+## Version 1.0.12
+Begegnungsentwurf in der lokalen SL-Fassung automatisch gespeichert (inkl. Gesamtsicherung), direkte Monstersuche, nachvollziehbarer SRD-Schatzpool mit dynamischer Anzahl, erweiterte Gegenstandsprofile. Schriftrollen sind nach Grad getrennte Varianten; konkreten Zauber legt SL fest. Ungeprüfte Kurzprofile bleiben außerhalb des SRD-Schatzpools.
 
-Das Projekt ist eine Spielhilfe, kein vollständiger Regelautomat. Stufe-1-Editor und ausgewählte Regelprüfungen, kein vollständiges Multiclassing oder automatisches Level-up. Der PDF-Parser unterstützt keine Scans, verschlüsselten oder flach gerenderten Bögen. Zauberlexikon ist ein Einstieg mit 44 Einträgen und nicht vollständig. Die Bibliothek beruht auf den Screenshots; Kontolizenzen und Partnerinhalte sind nicht direkt verifiziert. Basic Rules (2014) und Player’s Handbook (2014) bleiben ausgeschlossen. Für Details gelten die Originalregelwerke und eure Spielleitung.
+## Version 1.0.13
 
-Eigene Zusammenfassungen und Wappen, inoffizielles Fanprojekt. Keine privaten Beispieldaten im Projekt. Die bisherigen README-Dateien dokumentieren die Module ausführlicher. In Version 1.1 folgt die eigene Kampagnenwelt; Weltkarte, NPCs, Fraktionen, Questtagebuch, Nutzerkonten, geschützter SL-Bereich und Drachengefährten sind noch geplant.
+Praxistest 1.0.12: 48/48 bestanden. Die neue Funktion ist nur in der privaten SL-Fassung enthalten. Im Begegnungsrechner „In Initiativetracker übernehmen“ wählen, dort die Vorschau prüfen und Gegner als einzelnen Teilnehmer hinzufügen oder einen neuen Kampf beginnen. Optional können Platzhalter für die Charaktere übernommen werden. Initiative und Namen lassen sich pro Teilnehmer bearbeiten; importierte Teilnehmer benötigen einen tatsächlich eingetragenen Initiativwert, bevor der Kampf weiterläuft. Bestehende Kämpfe werden nur nach Bestätigung ersetzt oder ergänzt. Maximal 100 Teilnehmer insgesamt. Der gespeicherte Begegnungsentwurf bleibt unverändert. Spielerfassung: Versionsaktualisierung ohne private Funktion. Lexikondaten unverändert; weitere Lexikonerweiterung verschoben auf 1.0.14.

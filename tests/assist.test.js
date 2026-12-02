@@ -1,0 +1,9 @@
+const A=require('../js/assist-core'),T=require('../js/tools-core'),assert=require('node:assert/strict');
+assert.deepEqual(A.ability(16,1,1),{mod:3,pb:2,trained:2,total:5,spellAttack:5,spellDC:13});assert.equal(A.ability(9,17,2,-1).total,10);assert.equal(A.ability(20,20,0).pb,6);assert.throws(()=>A.ability(0,1,1));assert.throws(()=>A.ability(16,21,1));
+assert.equal(A.armor(18,true).find(x=>x.name==='Halbplatte').ac,19);assert.equal(A.armor(8,false).find(x=>x.name==='Fell').ac,11);assert.equal(A.armor(20,true).find(x=>x.name==='Plattenrüstung').ac,20);assert.equal(A.armor(10,false).find(x=>x.name==='Kettenrüstung').str,13);
+assert.deepEqual(A.health(20,15,5,8,'damage'),{before:{current:15,temp:5},current:12,temp:0,excess:0,instantDeath:false,zero:false});assert.equal(A.health(20,10,5,35,'damage').instantDeath,true);assert.equal(A.health(20,19,3,7,'heal').current,20);assert.equal(A.health(20,19,3,2,'temp').temp,3);assert.throws(()=>A.health(20,21,0,1,'heal'));
+assert.equal(A.distance(30,'ft').m,9.144);assert.equal(A.distance(1,'mi').grid,1056);assert.equal(A.distance(1,'grid').ft,5);assert.equal(A.time(10,'round').min,1);assert.throws(()=>A.time(-1,'h'));assert.equal(A.cast(3,2).valid,false);assert.equal(A.cast(0,0).valid,true);assert.equal(A.cast(2,0,true).valid,true);assert.equal(A.cast(1,3).valid,true);
+assert.deepEqual(A.mixedCoins({PP:0,GP:125,EP:0,SP:40,CP:15},3),{total:12915,each:4305,rest:0});assert.equal(T.formula('2W6+3',true,()=>0).total,7);assert.equal(T.damage(15,true,true,false),14);assert.equal(T.concentration(99),30);assert.equal(T.capacity(15,'Large').carry,450);
+console.log('Spielhilfen: Berechnungen, Sonderfälle und Eingabegrenzen bestanden.');
+
+assert.deepEqual(T.capacity(15,'Small'),T.capacity(15,'Medium'));assert.equal(T.capacity(15,'Tiny').carry,112.5);assert.equal(T.capacity(15,'Gargantuan').push,3600);assert.equal(A.cast(1,0).valid,false);assert.equal(A.cast(1,1).valid,true);assert.equal(A.cast(9,8).valid,false);

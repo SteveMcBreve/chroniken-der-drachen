@@ -1,14 +1,17 @@
 /* Gesamtsicherung: nur bekannte Portal-Schlüssel; keine fremden Website-Daten. */
 (function(root){'use strict';
 const shapes={
+ 'chroniken-lexicon-v1':v=>{const C=root.DDLexicon||(typeof require==='function'?require('./lexicon-core'):null);return !!C&&C.valid(v);},
  'chroniken-imported-characters-v1':v=>Array.isArray(v)&&v.every(x=>x&&typeof x.id==='string'&&Array.isArray(x.fields)&&x.fields.every(f=>f&&typeof f.name==='string'&&typeof f.value==='string')),
+ 'chroniken-academy-course-v1':v=>{const C=root.DDAcademyCourseCore||(typeof require==='function'?require('./academy-course-core'):null),D=root.DDAcademyCourse||(typeof require==='function'?require('../data/academy-course'):null);return !!C&&!!D&&C.valid(D,v);},
  'chroniken-academy-v1':v=>obj(v)&&Object.values(v).every(x=>x===true),
  'chroniken-builder-v1':v=>v?.version===1&&obj(v.d)&&Number.isInteger(v.step),
  'chroniken-class-favorites-v1':strings,'chroniken-species-favorites-v1':strings,
  'chroniken-concepts-v1':v=>v?.version===1&&Array.isArray(v.slots)&&v.slots.length===3&&v.slots.every(obj),
  'chroniken-mobile-favorites-v1':obj,'chroniken-origins-v1':v=>Array.isArray(v)&&v.every(x=>obj(x)&&['background','feat'].includes(x.kind)&&typeof x.en==='string'&&typeof x.desc==='string'),
+ 'chroniken-path-v2':v=>root.DDPathSession&&root.DDPathQuestions?root.DDPathSession.valid(root.DDPathQuestions,v):obj(v)&&v.version===2&&Array.isArray(v.ids)&&[24,40,64,96,120].includes(v.ids.length)&&obj(v.answers)&&obj(v.orders),
  'chroniken-path-v1':v=>v?.version===1&&Array.isArray(v.answers)&&v.answers.length===24,
- 'chroniken-session-tools-v1':v=>obj(v)&&obj(v.enc)&&Array.isArray(v.enc.rows)&&obj(v.wallet)&&['loot','journal','rolls'].every(k=>Array.isArray(v[k])),
+ 'chroniken-session-tools-v1':v=>{const T=root.DDTools||(typeof require==='function'?require('./tools-core'):null);try{T.restore({version:1,...v});return true;}catch{return false;}},
  'chroniken-portal-settings-v1':v=>obj(v)&&['normal','large'].includes(v.text)&&typeof v.compact==='boolean'
 };
 function obj(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)}function strings(v){return Array.isArray(v)&&v.every(x=>typeof x==='string')}

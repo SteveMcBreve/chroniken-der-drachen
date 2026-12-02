@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Chroniken der Drachen",
   "short_name": "Chroniken",
-  "description": "Das elfische D&D-Archiv – Charaktere, Regeln und Spielwerkzeuge.",
+  "description": "Das elfische D&D-Archiv – Charakterideen, Regeln und Spielwerkzeuge.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
@@ -31,8 +31,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Schnellkampf",
-      "url": "./#quick",
+      "name": "Charaktertest",
+      "url": "./#character",
       "icons": [
         {
           "src": "assets/app/icon-192.png",
@@ -41,8 +41,8 @@
       ]
     },
     {
-      "name": "Schnellwürfel",
-      "url": "./#quick-dice",
+      "name": "Würfelsimulator",
+      "url": "./#tools",
       "icons": [
         {
           "src": "assets/app/icon-192.png",
