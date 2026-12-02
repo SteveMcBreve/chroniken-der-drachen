@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Rebuild the SW's immutable file list after editing the portal. Standard library only."""
 from pathlib import Path
-import hashlib, json
+import hashlib, json, re
 root = Path(__file__).resolve().parent.parent
 files = [root/'index.html', root/'manifest.webmanifest']
 for folder in ('assets','css','data','js'):
     files += [p for p in (root/folder).rglob('*') if p.is_file() and not p.name.startswith('.')]
 entries = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
-version='1.0.13' # Update for every new release.
+# The release is declared only in index.html, not repeated in scripts.
+version=re.search(r'<meta name="chroniken-release" content="([0-9]+(?:\.[0-9]+)+)">', (root/'index.html').read_text(encoding='utf-8')).group(1)
 # Include the worker template itself in the cache identity.
 template=(root/'scripts/sw-template.js').read_text(encoding='utf-8')
 build=hashlib.sha256((version+json.dumps(entries,sort_keys=True)+template).encode()).hexdigest()[:16]

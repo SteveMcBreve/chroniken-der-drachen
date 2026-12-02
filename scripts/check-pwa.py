@@ -7,6 +7,10 @@ try:
     source = (root / 'sw.js').read_text(encoding='utf-8')
     match = re.search(r'const FILES = (\{.*?\});', source, re.S)
     files = json.loads(match.group(1))
+    release = json.loads(re.search(r'const RELEASE = ("[^"]+");', source).group(1))
+    html_release = re.search(r'<meta name="chroniken-release" content="([0-9]+(?:\.[0-9]+)+)">', (root/'index.html').read_text(encoding='utf-8')).group(1)
+    if release != html_release:
+        sys.exit(f'Versionskonflikt: HTML {html_release}, Offline-Paket {release}')
 except (OSError, ValueError, AttributeError) as err:
     sys.exit(f'Prüfsummenliste konnte nicht gelesen werden: {err}')
 errors = []

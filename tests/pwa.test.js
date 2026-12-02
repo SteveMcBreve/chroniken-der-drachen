@@ -5,6 +5,15 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {webcrypto}=require('node:crypto');
 const root=path.join(__dirname,'..'),scope='https://example.test/chroniken/',store=new Map();
 const code=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const release=html.match(/<meta name="chroniken-release" content="([0-9.]+)">/)[1];
+assert.equal(JSON.parse(code.match(/const RELEASE = ("[^"]+");/)[1]),release);
+assert(html.includes('id="portal-release"'));
+for(const name of ['portal-ui','tools-ui','path-ui','pwa-ui']){
+  const ui=fs.readFileSync(path.join(root,'js',name+'.js'),'utf8');
+  assert(!/Version \d+\.\d+\.\d+/.test(ui),name+' has a hardcoded release label');
+  assert(ui.includes(name==='pwa-ui'?'Version ${RELEASE}':'Version ${window.CHRONIKEN_RELEASE}'));
+}
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
 assert.equal(manifest.scope,'./');assert.equal(manifest.start_url,'./');assert.equal(manifest.display,'standalone');
 for(const icon of manifest.icons){const buf=fs.readFileSync(path.join(root,icon.src));assert.equal(buf.readUInt32BE(16),Number(icon.sizes.split('x')[0]));assert.equal(buf.readUInt32BE(20),Number(icon.sizes.split('x')[1]));}
@@ -24,7 +33,7 @@ async function message(w,type){let promise,result;w.handlers.message({data:{type
   assert(count>90);await lifecycle(w,'install');assert(!w.skipped);assert.equal(store.get(key).size,count);
   store.set('other-application',new Map());store.set('chroniken-offline:https://example.test/other/:old',new Map());
   await lifecycle(w,'activate');assert(w.claimed);assert(store.has('other-application'));assert(store.has('chroniken-offline:https://example.test/other/:old'));
-  let status=await message(w,'STATUS');assert.equal(status.present,count);assert.equal(status.total,count);
+  let status=await message(w,'STATUS');assert.equal(status.present,count);assert.equal(status.total,count);assert.equal(status.release,release);
   offline=true;const before=networkCount;
   for(const [rel,hash] of Object.entries(vm.runInContext('FILES',w.context))){const res=await request(w,scope+rel);assert.equal(res.status,200);assert.equal(Buffer.from(await webcrypto.subtle.digest('SHA-256',await res.arrayBuffer())).toString('hex'),hash);}
   for(const url of [scope,scope+'index.html',scope+'?launch=1'])assert.equal((await request(w,url,'navigate')).status,200);

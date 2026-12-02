@@ -84,3 +84,7 @@ Begegnungsentwurf in der lokalen SL-Fassung automatisch gespeichert (inkl. Gesam
 ## Version 1.0.13
 
 Praxistest 1.0.12: 48/48 bestanden. Die neue Funktion ist nur in der privaten SL-Fassung enthalten. Im Begegnungsrechner „In Initiativetracker übernehmen“ wählen, dort die Vorschau prüfen und Gegner als einzelnen Teilnehmer hinzufügen oder einen neuen Kampf beginnen. Optional können Platzhalter für die Charaktere übernommen werden. Initiative und Namen lassen sich pro Teilnehmer bearbeiten; importierte Teilnehmer benötigen einen tatsächlich eingetragenen Initiativwert, bevor der Kampf weiterläuft. Bestehende Kämpfe werden nur nach Bestätigung ersetzt oder ergänzt. Maximal 100 Teilnehmer insgesamt. Der gespeicherte Begegnungsentwurf bleibt unverändert. Spielerfassung: Versionsaktualisierung ohne private Funktion. Lexikondaten unverändert; weitere Lexikonerweiterung verschoben auf 1.0.14.
+
+## Version 1.0.13.1 – Hotfix Versionsanzeige
+
+Die Versionsnummer wird zentral im Meta-Tag `chroniken-release` in `index.html` gepflegt. Startseite, Werkstatt, Charaktertest, Fußzeile, Offline-Verwaltung, Worker-Build und Vorschau verwenden diese Angabe. Keine Änderungen an Spielmechaniken, Speicherformaten oder Lexikondaten.
