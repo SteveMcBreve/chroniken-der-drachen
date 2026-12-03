@@ -1,8 +1,11 @@
 'use strict';
 const assert=require('node:assert/strict'),D=require('../data/academy-course'),C=require('../js/academy-course-core'),P=require('../js/portal-core');
 const ix=C.index(D),rng=()=>.37;
-assert.equal(D.length,13);assert.equal(ix.lessons.length,65);assert.equal(ix.questions.filter(q=>!q.practice).length,260);assert.equal(ix.questions.filter(q=>q.practice).length,65);assert.equal(new Set(ix.questions.map(q=>q.id)).size,325);assert.equal(ix.questions.filter(q=>q.numeric).every(q=>q.practice),true);
-for(const c of D){assert.equal(c.lessons.length,5);for(const l of c.lessons){assert.equal(l.questions.length,5);assert(l.theory&&l.example);for(const q of l.questions)assert.equal(new Set(q.options).size,3);}}
+assert.equal(D.length,13);assert.equal(ix.lessons.length,66);assert.equal(ix.questions.filter(q=>!q.practice).length,264);assert.equal(ix.questions.filter(q=>q.practice).length,66);assert.equal(new Set(ix.questions.map(q=>q.id)).size,330);assert.equal(ix.questions.filter(q=>q.numeric).every(q=>q.practice),true);
+for(const c of D){assert.equal(c.lessons.length,c.id==='c01'?6:5);for(const l of c.lessons){assert.equal(l.questions.length,5);assert(l.theory&&l.example);for(const q of l.questions)assert.equal(new Set(q.options).size,3);}}
+const dice=ix.lmap['c01-l6'];assert.equal(dice.dice.length,7);assert.deepEqual(dice.dice.map(d=>d[0]),['W4 / d4','W6 / d6','W8 / d8','W10 / d10','W12 / d12','W20 / d20','W100 / d100']);assert.equal(dice.questions.at(-1).options[0],'12');
+// Older saved attempts, completion IDs and exam results remain valid.
+const old=D.map(c=>({...c,lessons:c.lessons.filter(l=>l.id!=='c01-l6')}));const previous=C.fresh();previous.completed['c01-l1']=3;previous.active='c01-l2';previous.attempt=C.makeAttempt(old,'lesson',previous.active,'standard',rng);assert(C.valid(D,previous));previous.attempt=C.makeAttempt(old,'exam','exam','standard',rng);assert(C.valid(D,previous));
 let s=C.fresh();assert(C.valid(D,s));
 function start(kind,target,level){s.level=level;s.attempt=C.makeAttempt(D,kind,target,level,rng,s.mistakes);assert(C.valid(D,s));}
 function answer(id,good){const q=ix.qmap[id];s.attempt.answers[id]=q.numeric?(good?q.options[0]:'99999'):(good?0:1);}
@@ -11,4 +14,4 @@ s.active='c04-l2';start('lesson',s.active,'standard');let wrong=s.attempt.ids.at
 for(const [level,n] of Object.entries(C.levels)){start('exam','exam',level);assert.equal(s.attempt.ids.length,12*(n-1));for(const c of D.slice(0,12))assert.equal(s.attempt.ids.filter(id=>id.startsWith(c.id+'-')).length,n-1);s.attempt.ids.forEach(id=>answer(id,false));assert(!C.evaluate(D,s).passed);start('exam','exam',level);s.attempt.ids.forEach(id=>answer(id,true));assert(C.evaluate(D,s).passed);assert(s.examPassed);assert(C.valid(D,s));}
 const bad=JSON.parse(JSON.stringify(s));bad.attempt.orders[bad.attempt.ids[0]]=[0,0,1];assert(!C.valid(D,bad));assert(!C.valid(D,{...s,level:'constructor'}));assert(C.correct({numeric:true,options:['−2']},'-2'));assert(!C.correct({numeric:true,options:['0']},''));
 const data=new Map([[C.KEY,JSON.stringify(s)],['chroniken-academy-v1','{"0":true}'],['unrelated','keep']]);const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};const b=P.snapshot(storage);assert.equal(P.validate(b).length,2);data.delete(C.KEY);P.restore(storage,b);assert.deepEqual(JSON.parse(data.get(C.KEY)),s);assert.equal(data.get('chroniken-academy-v1'),'{"0":true}');assert.equal(data.get('unrelated'),'keep');assert.throws(()=>P.validate({...b,data:{[C.KEY]:bad}}));
-console.log('Erweiterte Akademie: 65 Lektionen, 325 Aufgaben, Schwierigkeitsstufen, Prüfungsabdeckung, Bewertung, Fehlerliste, Validierung und Sicherung bestanden.');
+console.log('Erweiterte Akademie: 66 Lektionen, 330 Aufgaben, Schwierigkeitsstufen, Prüfungsabdeckung, Bewertung, Fehlerliste, Validierung und Sicherung bestanden.');

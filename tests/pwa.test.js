@@ -9,11 +9,14 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const release=html.match(/<meta name="chroniken-release" content="([0-9.]+)">/)[1];
 assert.equal(JSON.parse(code.match(/const RELEASE = ("[^"]+");/)[1]),release);
 assert(html.includes('id="portal-release"'));
-for(const name of ['portal-ui','tools-ui','path-ui','pwa-ui']){
+assert(fs.readFileSync(path.join(root,'README.md'),'utf8').includes('Aktuelle Version: '+release+' ·'));
+assert(fs.readFileSync(path.join(root,'CHANGELOG.md'),'utf8').match(/^## Version ([0-9.]+)/m)[1]===release);
+for(const name of ['portal-ui','tools-ui','path-ui','pwa-ui','lexicon-ui','academy-ui','concept-ui','origins-ui','app']){
   const ui=fs.readFileSync(path.join(root,'js',name+'.js'),'utf8');
-  assert(!/Version \d+\.\d+\.\d+/.test(ui),name+' has a hardcoded release label');
-  assert(ui.includes(name==='pwa-ui'?'Version ${RELEASE}':'Version ${window.CHRONIKEN_RELEASE}'));
+  assert(!/Version \d+\.\d+(?:\.\d+)?/.test(name==='app'?ui:ui.replace(/\/\*[^]*?\*\//g,'')),name+' has a hardcoded release label');
+  assert(ui.includes(name==='pwa-ui'?'Version ${RELEASE}':name==='lexicon-ui'?'${window.CHRONIKEN_RELEASE}':'Version ${window.CHRONIKEN_RELEASE}'));
 }
+const home=fs.readFileSync(path.join(root,'js/portal-ui.js'),'utf8');const pwa=fs.readFileSync(path.join(root,'js/pwa-ui.js'),'utf8');assert(home.includes('id="home-update"'));assert(home.includes('window.renderHomeUpdate?.()'));assert(pwa.includes('banner.hidden=!(waiting||state.changed)'));assert(pwa.includes('action.onclick=state.changed?reloadPage:activateUpdate'));
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
 assert.equal(manifest.scope,'./');assert.equal(manifest.start_url,'./');assert.equal(manifest.display,'standalone');
 for(const icon of manifest.icons){const buf=fs.readFileSync(path.join(root,icon.src));assert.equal(buf.readUInt32BE(16),Number(icon.sizes.split('x')[0]));assert.equal(buf.readUInt32BE(20),Number(icon.sizes.split('x')[1]));}

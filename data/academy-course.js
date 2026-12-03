@@ -121,6 +121,108 @@ const chapters=[
         "id": "c01-l2"
       },
       {
+        "title": "Würfelkunde – W4 bis W100",
+        "theory": "In D&D steht W für Würfel (englisch d für die). Die Zahl danach bezeichnet die Anzahl möglicher Ergebnisse: Ein W8 liefert 1 bis 8. Die Zahl davor sagt, wie viele Würfel du wirfst. 2W6 + 3 bedeutet zwei unabhängige W6 addieren und 3 hinzurechnen. Ein Standardset enthält meist sieben physische Würfel: W4, W6, W8, W10, W12, W20 und einen zweiten W10 mit Zehnerzahlen für den W100. Nicht jeder Wurf nutzt den W20: Schaden, Heilung und Trefferwürfel hängen von der jeweiligen Regel ab. Für Vorteil/Nachteil bei einem W20-Test wirfst du zwei W20 und verwendest den höheren/niedrigeren. W2 oder W3 sind keine üblichen Standardwürfel; falls eine Regel sie verlangt, kann man einen W6 in zwei bzw. drei gleich große Ergebnisgruppen aufteilen. Ein echter W100 ist optional.",
+        "example": "Ein Angriff mit 1W20 + 5 ergibt bei einer 13 insgesamt 18. Trifft der Angriff und beträgt der Schaden 2W6 + 3, ergeben die Würfe 4 und 2 zusammen 9 Schaden. Beim W100 ergeben Zehner 40 und Einer 7 den Wert 47; 00 und 0 ergeben 100.",
+        "dice": [
+          [
+            "W4 / d4",
+            "1–4",
+            "Vierseitig (Pyramide)",
+            "z. B. Dolchschaden oder Segnen (Bless)."
+          ],
+          [
+            "W6 / d6",
+            "1–6",
+            "Sechsseitig (Würfel)",
+            "z. B. Kurzschwert oder Hinterhältiger Angriff."
+          ],
+          [
+            "W8 / d8",
+            "1–8",
+            "Achtseitig (zwei Pyramiden)",
+            "z. B. Langschwert einhändig oder viele Trefferwürfel."
+          ],
+          [
+            "W10 / d10",
+            "1–10",
+            "Zehnseitig (Kreisel)",
+            "z. B. Feuerpfeil (Fire Bolt) oder Gleven-Schaden. Eine 0 zählt beim Einzelwurf als 10."
+          ],
+          [
+            "W12 / d12",
+            "1–12",
+            "Zwölfseitig",
+            "z. B. Großaxt oder Trefferwürfel des Barbaren."
+          ],
+          [
+            "W20 / d20",
+            "1–20",
+            "Zwanzigseitig",
+            "Attributsproben, Rettungswürfe, Angriffe und Initiative."
+          ],
+          [
+            "W100 / d100",
+            "1–100",
+            "Prozentwurf, meist zwei W10",
+            "Zufallstabellen oder prozentuale Chancen. Zehnerwürfel 00–90 und Einerwürfel 0–9; 00 + 0 bedeutet 100."
+          ]
+        ],
+        "questions": [
+          {
+            "prompt": "Welcher Würfel wird normalerweise für einen Angriffswurf verwendet?",
+            "options": [
+              "W20",
+              "W12",
+              "W100"
+            ],
+            "id": "c01-l6-q1",
+            "practice": false
+          },
+          {
+            "prompt": "Was bedeutet 2W6 + 3?",
+            "options": [
+              "Zwei W6 werfen, addieren und 3 hinzurechnen",
+              "Einen W6 werfen und das Ergebnis verdoppeln",
+              "Drei W6 werfen und 2 addieren"
+            ],
+            "id": "c01-l6-q2",
+            "practice": false
+          },
+          {
+            "prompt": "Welche Zahl bedeutet 00 auf dem Zehnerwürfel zusammen mit 0 auf dem Einerwürfel beim W100?",
+            "options": [
+              "100",
+              "0",
+              "10"
+            ],
+            "id": "c01-l6-q3",
+            "practice": false
+          },
+          {
+            "prompt": "Wie liest du die 0 eines einzelnen W10 bei einem gewöhnlichen W10-Wurf?",
+            "options": [
+              "10",
+              "0",
+              "100"
+            ],
+            "id": "c01-l6-q4",
+            "practice": false
+          },
+          {
+            "prompt": "Du würfelst 2W8 + 2. Die Würfel zeigen 3 und 7. Wie hoch ist das Ergebnis?",
+            "options": [
+              "12",
+              "10",
+              "16"
+            ],
+            "id": "c01-l6-q5",
+            "practice": true
+          }
+        ],
+        "id": "c01-l6"
+      },
+      {
         "title": "Gruppe und Rollen",
         "theory": "Eine Gruppe profitiert von unterschiedlichen Stärken, aber feste Rollen sind kein Zwang. Kämpfen, Unterstützen, Erkunden und Verhandeln können sich überschneiden. Rücksicht und gemeinsame Entscheidungen sind wichtiger als eine perfekte Kombination.",
         "example": "Ein Druide entdeckt Spuren, eine Bardin spricht mit Einheimischen, ein Kämpfer sichert den Rückweg.",
